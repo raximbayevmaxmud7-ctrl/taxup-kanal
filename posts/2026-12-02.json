@@ -1,0 +1,46 @@
+[
+  {
+    "id": "2026-12-02-1",
+    "time": "08:30",
+    "type": "photo",
+    "image": "images/2026-12-02/1.png",
+    "text": "🏢 **2027 yilda mol-mulk va yer solig'i imtiyozidan foydalanasizmi? Javobni 2026 yil yakuni beradi**\n\nSoliq kodeksiga O'RQ-1108-son Qonun (25.12.2025) bilan kiritilgan o'zgarishga ko'ra, imtiyoz o'tgan yil yakunlari bo'yicha quyidagi shartlar **bir vaqtda** bajarilgandagina qo'llaniladi:\n\n✅ tovar (xizmat) sotishdan olingan jami daromad foydalanilgan imtiyoz summasidan ko'p bo'lsa;\n✅ o'rtacha yillik xodimlar soni kamida **3 nafar** bo'lsa;\n✅ har bir xodimga har oyda kamida **MHTEKMning 2 baravari** miqdorida ish haqi hisoblangan bo'lsa.\n\n⚠️ Demak, 2027 yilgi imtiyoz hozir, 2026 yil dekabrida hal bo'lmoqda.\n\n🔍 **Nima qilish kerak:** dekabr tugaguncha xodimlar soni va oyliklarni tekshiring. Ayniqsa 0,25–0,5 stavkada ishlaydiganlarning oyligi 2 MHTEKMdan kam bo'lib qolmaganini ko'ring.\n\n🆕 Yangi tashkil etilgan korxonalarga bu shartlar keyingi yil yakuni bo'yicha qo'llaniladi.\n\n📎 Manba: buxgalter.uz\n\n📌 @TaxUp_uz · by FinPlus\n📞 +998 99 967 55 77"
+  },
+  {
+    "id": "2026-12-02-2",
+    "time": "11:00",
+    "type": "photo",
+    "image": "images/2026-12-02/2.png",
+    "text": "💡 **1C layfxak: yilni yopishdan oldin hujjatlarni guruh bo'lib qayta o'tkazing**\n\nYil davomida orqaga sana bilan kiritilgan yoki tuzatilgan hujjatlar tufayli qoldiqlar va tannarx \"siljib\" qoladi. Hujjatlarni birma-bir ochib o'tirmang:\n\n1️⃣ Avval **arxiv nusxa** oling\n2️⃣ **Operatsiyalar → Davrni yopish → Hujjatlarni guruh bo'yicha qayta o'tkazish**\n3️⃣ Davrni tanlang: 01.01.2026 – 30.11.2026\n4️⃣ \"Bajarish\"ni bosing va xatolar ro'yxatini ko'rib chiqing\n\n⚠️ Menyu nomi dastur versiyasiga qarab biroz farq qilishi mumkin.\n✅ Natija: OSV va qoldiqlar to'g'rilanadi, oyni yopish xatosiz o'tadi.\n\n📌 @TaxUp_uz · by FinPlus\n📞 +998 99 967 55 77"
+  },
+  {
+    "id": "2026-12-02-3",
+    "time": "13:00",
+    "type": "quiz",
+    "image": "images/2026-12-02/3.png",
+    "question": "2027 yilda mol-mulk va yer solig'i imtiyozidan foydalanish uchun 2026 yilda o'rtacha xodimlar soni kamida nechta bo'lishi kerak?",
+    "options": ["1 nafar", "3 nafar", "5 nafar", "10 nafar"],
+    "correct": 1,
+    "explanation": "O'RQ-1108 bilan kiritilgan shart: kamida 3 xodim va har biriga oyiga kamida 2 MHTEKM ish haqi."
+  },
+  {
+    "id": "2026-12-02-4",
+    "time": "16:00",
+    "type": "quiz",
+    "image": "images/2026-12-02/4.png",
+    "question": "O'zbekistonda QQSning umumiy stavkasi necha foiz?",
+    "options": ["10%", "12%", "15%", "20%"],
+    "correct": 1,
+    "explanation": "Soliq kodeksiga ko'ra QQSning umumiy stavkasi 12% (2023 yildan beri amal qiladi)."
+  },
+  {
+    "id": "2026-12-02-5",
+    "time": "19:00",
+    "type": "quiz",
+    "image": "images/2026-12-02/5.png",
+    "question": "Noyabr oyi uchun QQS hisobotini topshirish va to'lashning oxirgi kuni qachon? (20-dekabr yakshanbaga to'g'ri keladi)",
+    "options": ["18-dekabr", "20-dekabr", "21-dekabr", "25-dekabr"],
+    "correct": 2,
+    "explanation": "Muddat dam olish kuniga to'g'ri kelsa, keyingi ish kuniga ko'chadi: 20.12.2026 yakshanba, demak 21-dekabr (dushanba)."
+  }
+]
