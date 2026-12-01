@@ -40,9 +40,17 @@ only = set(filter(None, os.environ.get("ONLY", "").replace(" ", "").split(",")))
 ok = bad = 0
 for pid, mid in ids.items():
     p = posts.get(pid)
-    if not p or p["type"] != "photo" or (only and pid not in only):
+    if not p or (only and pid not in only):
         continue
-    media = {"type": "photo", "media": "attach://img", "caption": to_html(p["text"]), "parse_mode": "HTML"}
+    if p["type"] == "quiz":
+        if not p.get("image"):
+            continue
+        mid = mid - 1  # test rasmi so'rovnomadan bir xabar oldin yuboriladi
+        media = {"type": "photo", "media": "attach://img"}
+    elif p["type"] == "photo":
+        media = {"type": "photo", "media": "attach://img", "caption": to_html(p["text"]), "parse_mode": "HTML"}
+    else:
+        continue
     with open(p["image"], "rb") as f:
         r = requests.post(API + "editMessageMedia", files={"img": f}, timeout=60,
                           data={"chat_id": CHAT, "message_id": mid, "media": json.dumps(media, ensure_ascii=False)}).json()
