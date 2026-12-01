@@ -2,12 +2,13 @@ name: TaxUp postlar
 
 on:
   schedule:
-    # Toshkent = UTC+5. 08:30, 11:00, 13:00, 14:30, 16:00, 19:00 va zaxira tekshiruvlar
+    # Toshkent = UTC+5. 08:30, 11:00, 13:00, 14:30, 16:00, 17:30, 19:00 va zaxira tekshiruvlar
     - cron: "30 3 * * *"
     - cron: "0 6 * * *"
     - cron: "0 8 * * *"
     - cron: "30 9 * * *"
     - cron: "0 11 * * *"
+    - cron: "30 12 * * *"
     - cron: "0 14 * * *"
     - cron: "45 15 * * *"
   workflow_dispatch: {}
