@@ -14,7 +14,7 @@
 var AUTO_REPLY =
   "Assalomu alaykum! 👋\n\n" +
   "Xabaringiz qabul qilindi. Mutaxassisimiz tez orada javob beradi.\n\n" +
-  "Shoshilinch bo'lsa: 📞 +998 99 967 55 77\n" +
+  "Shoshilinch bo'lsa: 📞 +998 94 116 16 17, +998 99 967 55 77\n" +
   "📌 Kanal: @TaxUp_uz";
 
 var REPO_RAW = "https://raw.githubusercontent.com/raximbayevmaxmud7-ctrl/taxup-kanal/main/posts/";
@@ -119,7 +119,7 @@ function doPost(e) {
         text: "Assalomu alaykum! 👋\n\n" +
           (topic ? "Siz «" + topic + "» mavzusi bo'yicha murojaat qilyapsiz.\n\n" : "") +
           "✍️ Savolingizni shu yerga yozing — mutaxassisimiz javob beradi.\n\n" +
-          "Shoshilinch bo'lsa: 📞 +998 99 967 55 77\n📌 Kanal: @TaxUp_uz"
+          "Shoshilinch bo'lsa: 📞 +998 94 116 16 17, +998 99 967 55 77\n📌 Kanal: @TaxUp_uz"
       });
       cache.put("seen" + chatId, "1", 21600);
       if (adminId) {
