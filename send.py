@@ -45,23 +45,24 @@ def send_photo(path, caption=None):
 
 
 def send_post(p):
+    """Yuborilgan xabar raqamini qaytaradi (keyin tahrirlash uchun)."""
     kind = p["type"]
     if kind in ("photo", "text"):
         text = to_html(p["text"])
         if kind == "photo" and len(text) <= CAPTION_MAX:
-            send_photo(p["image"], text)
+            return send_photo(p["image"], text)["message_id"]
         else:
             if p.get("image"):
                 send_photo(p["image"])
-            call("sendMessage", chat_id=CHAT, text=text, parse_mode="HTML",
-                 disable_web_page_preview="true")
+            return call("sendMessage", chat_id=CHAT, text=text, parse_mode="HTML",
+                        disable_web_page_preview="true")["message_id"]
     elif kind == "quiz":
         if p.get("image"):
             send_photo(p["image"])
-        call("sendPoll", chat_id=CHAT, question=p["question"],
+        return call("sendPoll", chat_id=CHAT, question=p["question"],
              options=json.dumps(p["options"], ensure_ascii=False),
              type="quiz", correct_option_id=p["correct"], is_anonymous="true",
-             explanation=p.get("explanation", ""))
+             explanation=p.get("explanation", ""))["message_id"]
     else:
         raise ValueError(f"Noma'lum tur: {kind}")
 
@@ -77,19 +78,22 @@ def main():
         return
     sent = set(json.load(open("sent.json"))) if os.path.exists("sent.json") else set()
     posts = json.load(open(path, encoding="utf-8"))
+    ids = json.load(open("message_ids.json")) if os.path.exists("message_ids.json") else {}
     hhmm = now.strftime("%H:%M")
     errors = 0
     for p in sorted(posts, key=lambda x: x["time"]):
         if p["id"] in sent or p["time"] > hhmm or p.get("status") == "pending":
             continue
         try:
-            send_post(p)
+            mid = send_post(p)
             sent.add(p["id"])
+            ids[p["id"]] = mid
             print("Yuborildi:", p["id"])
         except Exception as e:  # bittasi xato bo'lsa, qolganlari to'xtamasin
             errors += 1
             print("XATO:", p["id"], e, file=sys.stderr)
     json.dump(sorted(sent), open("sent.json", "w"), indent=1)
+    json.dump(ids, open("message_ids.json", "w"), indent=1)
     sys.exit(1 if errors else 0)
 
 

@@ -1,35 +1,35 @@
-"""Kanalga yuborilgan postlarni posts/*.json dagi joriy matn va rasm bilan yangilaydi.
+"""Kanaldagi yuborilgan postlarni posts/*.json dagi joriy matn va rasm bilan yangilaydi.
 
-Bot oxirgi 24 soatdagi kanal postlarini getUpdates orqali topadi va matn boshi
-bo'yicha posts/D.json dagi postga moslab, rasm va izohni almashtiradi.
+Post raqamlari message_ids.json dan olinadi. Qo'shimcha ravishda IDS muhit
+o'zgaruvchisi orqali qo'lda berish mumkin: "2026-12-01-1=5,2026-12-01-2=6".
 """
-import glob, json, re, sys
+import glob, json, os, sys
 sys.path.insert(0, ".")
 import requests
 from send import API, CHAT, to_html
 
-upd = requests.get(API + "getUpdates", params={"allowed_updates": json.dumps(["channel_post", "edited_channel_post"])}, timeout=60).json()
-msgs = {}
-for u in upd.get("result", []):
-    m = u.get("channel_post") or u.get("edited_channel_post")
-    if m and ("caption" in m or "text" in m):
-        msgs[m["message_id"]] = m.get("caption") or m.get("text") or ""
-print("Topilgan kanal postlari:", sorted(msgs))
+ids = json.load(open("message_ids.json")) if os.path.exists("message_ids.json") else {}
+for pair in filter(None, os.environ.get("IDS", "").replace(" ", "").split(",")):
+    k, v = pair.split("=")
+    ids[k] = int(v)
 
-posts = [p for f in sorted(glob.glob("posts/*.json")) for p in json.load(open(f, encoding="utf-8")) if p["type"] == "photo"]
-
-def key(s):
-    return re.sub(r"[^a-z0-9]", "", re.sub(r"\*\*", "", s).lower())[:40]
-
-done = 0
-for mid, cap in sorted(msgs.items()):
-    p = next((p for p in posts if key(p["text"]) == key(cap)), None)
-    if not p:
+posts = {p["id"]: p for f in sorted(glob.glob("posts/*.json")) for p in json.load(open(f, encoding="utf-8"))}
+only = set(filter(None, os.environ.get("ONLY", "").replace(" ", "").split(",")))
+ok = bad = 0
+for pid, mid in ids.items():
+    p = posts.get(pid)
+    if not p or p["type"] != "photo" or (only and pid not in only):
         continue
     media = {"type": "photo", "media": "attach://img", "caption": to_html(p["text"]), "parse_mode": "HTML"}
     with open(p["image"], "rb") as f:
-        r = requests.post(API + "editMessageMedia", data={"chat_id": CHAT, "message_id": mid, "media": json.dumps(media, ensure_ascii=False)},
-                          files={"img": f}, timeout=60).json()
-    print("Yangilandi" if r.get("ok") else "XATO", mid, p["id"], "" if r.get("ok") else r)
-    done += r.get("ok", False)
-print("Jami yangilandi:", done)
+        r = requests.post(API + "editMessageMedia", files={"img": f}, timeout=60,
+                          data={"chat_id": CHAT, "message_id": mid, "media": json.dumps(media, ensure_ascii=False)}).json()
+    if r.get("ok") or "not modified" in str(r):
+        ok += 1
+        print("Yangilandi:", pid, "->", mid)
+    else:
+        bad += 1
+        print("XATO:", pid, mid, r)
+json.dump(ids, open("message_ids.json", "w"), indent=1)
+print("Jami:", ok, "yangilandi,", bad, "xato")
+sys.exit(1 if bad else 0)
