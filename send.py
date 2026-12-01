@@ -8,6 +8,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -89,6 +90,7 @@ def main():
             sent.add(p["id"])
             ids[p["id"]] = mid
             print("Yuborildi:", p["id"])
+            time.sleep(8)  # Telegram cheklovidan saqlanish uchun postlar orasida pauza
         except Exception as e:  # bittasi xato bo'lsa, qolganlari to'xtamasin
             errors += 1
             print("XATO:", p["id"], e, file=sys.stderr)
