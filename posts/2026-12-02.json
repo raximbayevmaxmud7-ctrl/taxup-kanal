@@ -19,7 +19,12 @@
     "type": "quiz",
     "image": "images/2026-12-02/3.png",
     "question": "2027 yilda mol-mulk va yer solig'i imtiyozidan foydalanish uchun 2026 yilda o'rtacha xodimlar soni kamida nechta bo'lishi kerak?",
-    "options": ["1 nafar", "3 nafar", "5 nafar", "10 nafar"],
+    "options": [
+      "1 nafar",
+      "3 nafar",
+      "5 nafar",
+      "10 nafar"
+    ],
     "correct": 1,
     "explanation": "O'RQ-1108 bilan kiritilgan shart: kamida 3 xodim va har biriga oyiga kamida 2 MHTEKM ish haqi."
   },
@@ -29,7 +34,12 @@
     "type": "quiz",
     "image": "images/2026-12-02/4.png",
     "question": "O'zbekistonda QQSning umumiy stavkasi necha foiz?",
-    "options": ["10%", "12%", "15%", "20%"],
+    "options": [
+      "10%",
+      "12%",
+      "15%",
+      "20%"
+    ],
     "correct": 1,
     "explanation": "Soliq kodeksiga ko'ra QQSning umumiy stavkasi 12% (2023 yildan beri amal qiladi)."
   },
@@ -39,8 +49,20 @@
     "type": "quiz",
     "image": "images/2026-12-02/5.png",
     "question": "Noyabr oyi uchun QQS hisobotini topshirish va to'lashning oxirgi kuni qachon? (20-dekabr yakshanbaga to'g'ri keladi)",
-    "options": ["18-dekabr", "20-dekabr", "21-dekabr", "25-dekabr"],
+    "options": [
+      "18-dekabr",
+      "20-dekabr",
+      "21-dekabr",
+      "25-dekabr"
+    ],
     "correct": 2,
     "explanation": "Muddat dam olish kuniga to'g'ri kelsa, keyingi ish kuniga ko'chadi: 20.12.2026 yakshanba, demak 21-dekabr (dushanba)."
+  },
+  {
+    "id": "2026-12-02-6",
+    "time": "14:30",
+    "type": "photo",
+    "image": "images/2026-12-02/6.png",
+    "text": "📱 **Soliq layfxak: korxona soliq qarzini \"Soliq\" mobil ilovasidan to'lash**\n\nFirma faoliyat ko'rsatmayapti yoki tugatish jarayonida, hisobida esa pul yo'q? Soliq qarzini bankka bormasdan yopish mumkin.\n\n1️⃣ **\"Soliq\"** mobil ilovasini oching (faqat rasmiy do'kondan yuklang)\n2️⃣ **Soliq biznes → Qarzdorlik** bo'limiga kiring\n3️⃣ Shaxsiy bank kartangizni biriktiring va qarzni to'lang\n\n✅ Bu xizmatdan korxona **rahbari va buxgalteri** foydalana oladi.\n\n💡 Mulk solig'i, yer solig'i va jarimalarni Payme, Click, Upay orqali ham to'lash mumkin.\n\n📎 Manba: Soliq qo'mitasi\n\n📌 @TaxUp_uz\n📞 +998 99 967 55 77"
   }
 ]

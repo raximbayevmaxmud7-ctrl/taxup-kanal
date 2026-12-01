@@ -4,7 +4,7 @@
     "time": "00:00",
     "type": "photo",
     "image": "images/2026-12-01/1.png",
-    "text": "👋 **TaxUp kanaliga xush kelibsiz!**\n\nBu yerda buxgalterlar va tadbirkorlar uchun har kuni:\n\n📰 **08:30** — soliq va buxgalteriyadagi kun yangiligi\n💡 **11:00** — 1C va soliq kabineti bo'yicha amaliy layfxak\n🧠 **13:00 · 16:00 · 19:00** — viktorina: bilimingizni sinang\n⏰ Hisobot muddatlari **3 kun oldin** eslatiladi\n\nHar bir ma'lumot Soliq kodeksi va rasmiy manbalar bilan tekshiriladi.\n\n🤝 Kanalni hamkasblaringizga ulashing!\n\n📌 @TaxUp_uz\n📞 +998 99 967 55 77"
+    "text": "👋 **TaxUp kanaliga xush kelibsiz!**\n\nBu yerda buxgalterlar va tadbirkorlar uchun har kuni:\n\n📰 **08:30** — soliq va buxgalteriyadagi kun yangiligi\n💡 **11:00** — 1C bo'yicha layfxak\n💼 **14:30** — soliq bo'yicha layfxak\n🧠 **13:00 · 16:00 · 19:00** — viktorina: bilimingizni sinang\n⏰ Hisobot muddatlari **3 kun oldin** eslatiladi\n\nHar bir ma'lumot Soliq kodeksi va rasmiy manbalar bilan tekshiriladi.\n\n🤝 Kanalni hamkasblaringizga ulashing!\n\n📌 @TaxUp_uz\n📞 +998 99 967 55 77"
   },
   {
     "id": "2026-12-01-2",
@@ -64,5 +64,12 @@
     ],
     "correct": 0,
     "explanation": "Soliq qo'mitasi 19.11.2026 da ishga tushirgan xizmat: Barcha xizmatlar → Yuridik shaxslar → Soliq hisobi → Shartnomalarni ro'yxatdan o'tkazish."
+  },
+  {
+    "id": "2026-12-01-7",
+    "time": "14:30",
+    "type": "photo",
+    "image": "images/2026-12-01/7.png",
+    "text": "⌨️ **1C layfxak: sichqonchasiz tezroq ishlash uchun 3 ta tugma**\n\n🔎 **Ctrl+F**: ochiq ro'yxatda (kontragentlar, nomenklatura, hujjatlar jurnali) kerakli qatorni tez topish.\n🧮 **Ctrl+F2**: dasturdan chiqmasdan kalkulyatorni ochish. Hisoblangan natijani maydonga qo'yish mumkin.\n📅 **Ctrl+F3**: kalendarni ochish, sanani tez tanlash uchun.\n\n💡 Maslahat: maydonda turib **F4** ni bossangiz, ma'lumotnomadan tanlash oynasi ochiladi.\n\n⚠️ 1C:Korxona 8.3 platformasida ishlaydi. Ayrim konfiguratsiyalarda tugmalar biroz farq qilishi mumkin.\n\n❓ Siz qaysi tezkor tugmalardan ko'p foydalanasiz? Izohda yozing.\n\n📌 @TaxUp_uz\n📞 +998 99 967 55 77"
   }
 ]
