@@ -17,7 +17,7 @@
 - Tuzilma: nima o'zgardi → kimga tegishli → nima qilish kerak → manba.
 - Belgilar: ✅ shart/to'g'ri, ❌ noto'g'ri, ⚠️ diqqat, 🔍 nima qilish kerak, 📎 manba.
 - Bahsli masalada ikkala fikrni va rasmiy tushuntirishni ko'rsat, "100% shunday" dema.
-- Reklama ko'p bo'lmasin: haftada ko'pi bilan 1 ta FinPlus xizmati posti.
+- Reklama ko'p bo'lmasin: haftada ko'pi bilan 1 ta reklama/xizmat posti.
 - Lotin yozuvi, sodda til, ruscha atama kerak bo'lsa qavsda.
 
 ## Haftalik ritm (kunlik 5 postga qo'shimcha g'oyalar)
