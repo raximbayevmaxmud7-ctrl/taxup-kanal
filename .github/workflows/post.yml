@@ -10,6 +10,9 @@ on:
     - cron: "0 14 * * *"
     - cron: "45 15 * * *"
   workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["posts/**", "send.py", ".github/workflows/**"]
 
 permissions:
   contents: write
