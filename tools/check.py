@@ -26,3 +26,10 @@ if url:
     print("WEBAPP POST status:", r.status_code, "| Location bor:", "Location" in r.headers)
     g = requests.get(url, timeout=60)
     print("WEBAPP GET status:", g.status_code, "| javobda 'ishlayapti':", "ishlayapti" in g.text, "| login sahifasi:", "accounts.google.com" in g.url)
+# v2 sinovi: soxta mijoz /start 2026-12-01-8 bosadi → admin "Yangi murojaat" olishi kerak
+if url and os.environ.get("TEST_START") == "1":
+    fake = {"update_id": int(time.time()) + 7, "message": {"message_id": 1, "date": int(time.time()),
+            "chat": {"id": 1, "type": "private"}, "from": {"id": 1, "first_name": "TEKSHIRUV (avtomatik sinov)"},
+            "text": "/start 2026-12-01-8"}}
+    r = requests.post(url, json=fake, timeout=60, allow_redirects=False)
+    print("V2 SINOV POST status:", r.status_code)
