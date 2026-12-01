@@ -7,6 +7,10 @@ on:
         description: "Post raqamlari, masalan 2026-12-01-1=5,2026-12-01-2=6"
         required: false
         default: ""
+      probe:
+        description: "Raqami noma'lum postlar ketma-ketligi"
+        required: false
+        default: ""
       only:
         description: "Faqat shu postlar (bo'sh bo'lsa hammasi)"
         required: false
@@ -29,6 +33,7 @@ jobs:
           CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
           IDS: ${{ inputs.ids }}
           ONLY: ${{ inputs.only }}
+          PROBE: ${{ inputs.probe }}
         run: python tools/fix_sent.py
       - if: always()
         run: |

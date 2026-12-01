@@ -13,7 +13,29 @@ for pair in filter(None, os.environ.get("IDS", "").replace(" ", "").split(",")):
     k, v = pair.split("=")
     ids[k] = int(v)
 
+probe = [x for x in os.environ.get("PROBE", "").replace(" ", "").split(",") if x]
 posts = {p["id"]: p for f in sorted(glob.glob("posts/*.json")) for p in json.load(open(f, encoding="utf-8"))}
+if probe:
+    # Raqamlari noma'lum postlar: 1..30 oralig'ida rasmli xabarlarni o'sish tartibida topib, ketma-ket moslaydi.
+    for mid in range(1, 31):
+        if not probe:
+            break
+        pid = probe[0]
+        if pid in ids:
+            probe.pop(0)
+            continue
+        p = posts[pid]
+        media = {"type": "photo", "media": "attach://img", "caption": to_html(p["text"]), "parse_mode": "HTML"}
+        with open(p["image"], "rb") as f:
+            r = requests.post(API + "editMessageMedia", files={"img": f}, timeout=60,
+                              data={"chat_id": CHAT, "message_id": mid, "media": json.dumps(media, ensure_ascii=False)}).json()
+        print("tekshir", mid, "->", "OK" if r.get("ok") else r.get("description"))
+        if r.get("ok") or "not modified" in str(r):
+            ids[pid] = mid
+            probe.pop(0)
+    json.dump(ids, open("message_ids.json", "w"), indent=1)
+    print("Topildi:", ids)
+    sys.exit(0)
 only = set(filter(None, os.environ.get("ONLY", "").replace(" ", "").split(",")))
 ok = bad = 0
 for pid, mid in ids.items():
