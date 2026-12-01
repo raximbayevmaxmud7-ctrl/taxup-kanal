@@ -26,7 +26,8 @@ CAPTION_MAX = 1024
 
 def to_html(text):
     """**qalin** -> <b>qalin</b>, qolganini HTML uchun xavfsiz qiladi."""
-    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(text, quote=False), flags=re.S)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(text, quote=False), flags=re.S)
+    return re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', t)
 
 
 def call(method, files=None, **data):

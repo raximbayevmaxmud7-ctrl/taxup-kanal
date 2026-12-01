@@ -17,6 +17,26 @@ var AUTO_REPLY =
   "Shoshilinch bo'lsa: 📞 +998 99 967 55 77\n" +
   "📌 Kanal: @TaxUp_uz";
 
+var REPO_RAW = "https://raw.githubusercontent.com/raximbayevmaxmud7-ctrl/taxup-kanal/main/posts/";
+
+/** Post raqami (masalan 2026-12-01-8) bo'yicha mavzu sarlavhasini topadi. */
+function topicFor_(postId) {
+  try {
+    if (!/^\d{4}-\d{2}-\d{2}-\d+$/.test(postId)) return "";
+    var res = UrlFetchApp.fetch(REPO_RAW + postId.slice(0, 10) + ".json", { muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) return "";
+    var posts = JSON.parse(res.getContentText());
+    for (var i = 0; i < posts.length; i++) {
+      if (posts[i].id === postId) {
+        var t = posts[i].text || posts[i].question || "";
+        var m = t.match(/\*\*(.+?)\*\*/);
+        return (m ? m[1] : t.split("\n")[0]).replace(/^[^A-Za-z0-9'ʻʼ]+/, "").trim();
+      }
+    }
+  } catch (e) { console.error(e); }
+  return "";
+}
+
 function props_() {
   return PropertiesService.getScriptProperties();
 }
@@ -86,17 +106,41 @@ function doPost(e) {
     }
 
     // 3) Mijoz yozdi → avtomatik javob + adminga yetkazish
+    var u = msg.from || {};
+    var who = [u.first_name, u.last_name].filter(Boolean).join(" ") + (u.username ? " (@" + u.username + ")" : "");
+    var topicKey = "topic" + chatId;
+
+    if (text.indexOf("/start") === 0) {
+      var payload = text.replace("/start", "").trim();
+      var topic = payload ? topicFor_(payload) : "";
+      if (topic) cache.put(topicKey, topic, 86400);
+      tg_("sendMessage", {
+        chat_id: chatId,
+        text: "Assalomu alaykum! 👋\n\n" +
+          (topic ? "Siz «" + topic + "» mavzusi bo'yicha murojaat qilyapsiz.\n\n" : "") +
+          "✍️ Savolingizni shu yerga yozing — mutaxassisimiz javob beradi.\n\n" +
+          "Shoshilinch bo'lsa: 📞 +998 99 967 55 77\n📌 Kanal: @TaxUp_uz"
+      });
+      cache.put("seen" + chatId, "1", 21600);
+      if (adminId) {
+        tg_("sendMessage", { chat_id: Number(adminId),
+          text: "🆕 Yangi murojaat: " + who + "  #id" + chatId +
+            (topic ? "\n📌 Mavzu: " + topic : "\n📌 Mavzu: ko'rsatilmagan (botni to'g'ridan-to'g'ri ochdi)") +
+            "\nℹ️ Savolini yozishini kuting. Shu xabarga reply qilib o'zingiz ham yozishingiz mumkin." });
+      }
+      return ok_();
+    }
+
     var firstKey = "seen" + chatId;
-    if (text.indexOf("/start") === 0 || !cache.get(firstKey)) {
+    if (!cache.get(firstKey)) {
       tg_("sendMessage", { chat_id: chatId, text: AUTO_REPLY });
       cache.put(firstKey, "1", 21600); // 6 soatda bir marta avtomatik javob
     }
-    if (text.indexOf("/start") === 0) return ok_();
 
     if (adminId) {
-      var u = msg.from || {};
-      var name = [u.first_name, u.last_name].filter(Boolean).join(" ");
-      var header = "👤 " + name + (u.username ? " (@" + u.username + ")" : "") + "  #id" + chatId +
+      var savedTopic = cache.get(topicKey);
+      var header = "👤 " + who + "  #id" + chatId +
+        (savedTopic ? "\n📌 Mavzu: " + savedTopic : "") +
         "\n↩️ Javob berish uchun shu xabarga reply qiling.";
       tg_("sendMessage", { chat_id: Number(adminId), text: header });
       tg_("copyMessage", { chat_id: Number(adminId), from_chat_id: chatId, message_id: msg.message_id });
