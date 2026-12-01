@@ -12,8 +12,12 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
-TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
-CHAT = os.environ["CHANNEL_ID"]
+TOKEN = re.sub(r"\s+", "", os.environ["TELEGRAM_BOT_TOKEN"])
+if TOKEN.lower().startswith("bot"):
+    TOKEN = TOKEN[3:]
+CHAT = os.environ["CHANNEL_ID"].strip()
+if CHAT.startswith("https://t.me/"):
+    CHAT = "@" + CHAT.rsplit("/", 1)[-1]
 API = f"https://api.telegram.org/bot{TOKEN}/"
 TZ = timezone(timedelta(hours=5))  # Toshkent
 CAPTION_MAX = 1024
@@ -63,6 +67,8 @@ def send_post(p):
 
 
 def main():
+    me = requests.get(API + "getMe", timeout=30).json()
+    print("Token tekshiruvi:", "OK, bot @" + me["result"]["username"] if me.get("ok") else "XATO, token noto'g'ri (" + str(len(TOKEN)) + " belgi, ':' bor: " + str(":" in TOKEN) + ")")
     now = datetime.now(TZ)
     today = now.strftime("%Y-%m-%d")
     path = f"posts/{today}.json"
