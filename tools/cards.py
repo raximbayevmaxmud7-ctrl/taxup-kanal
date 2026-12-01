@@ -6,6 +6,8 @@ Ishlatish:
     card(..., accent=GOLD)                       # layfxak (bandlar raqamlanadi)
     card(..., accent=VIOLET, big="?")            # test
     card(..., accent=RED, big="15.12")           # muddat eslatmasi
+    card(path, "VAZIYAT · SOLIQ", "Savol", ["holat 1", "holat 2"])   # muammoli vaziyat (to'q sariq)
+    card(path, "YECHIM · SOLIQ", "Javob", ["asos", "hujjat"])        # yechim (moviy-yashil)
     card(path, "SOLIQ IMTIYOZI", "Sarlavha", ["kimga", "nima", "shart"])  # imtiyoz (ko'k)
 Tur teg matnidan ham aniqlanadi: YANGILIK, LAYFXAK, TEST, ESLATMA, XUSH.
 """
@@ -19,6 +21,8 @@ GOLD = "#F59E0B"
 VIOLET = "#8B5CF6"
 RED = "#EF4444"
 BLUE = "#3B82F6"
+ORANGE = "#F97316"
+TEAL = "#14B8A6"
 
 PHONE = "+998 94 116 16 17  ·  +998 99 967 55 77"
 HANDLE = "@TaxUp_uz"
@@ -29,6 +33,8 @@ ICONS = {
     "quiz": '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/>',
     "alert": '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
     "gift": '<path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/>',
+    "case": '<circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 17h.01"/>',
+    "solve": '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/>',
     "hello": '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
 }
 CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
@@ -38,13 +44,13 @@ LOGO = '<svg viewBox="0 0 24 24"><path d="M4 18l6-6 4 4 6-7"/><path d="M14 9h6v6
 def _kind(tag, accent):
     t = tag.upper()
     for key, kind in (("ESLATMA", "alert"), ("LAYFXAK", "tip"), ("TEST", "quiz"),
-                      ("XUSH", "hello"), ("IMTIYOZ", "gift"), ("YANGILIK", "news")):
+                      ("XUSH", "hello"), ("IMTIYOZ", "gift"), ("VAZIYAT", "case"), ("YECHIM", "solve"), ("YANGILIK", "news")):
         if key in t:
             return kind
     return {GOLD: "tip", RED: "alert", VIOLET: "quiz"}.get(accent, "news")
 
 
-DEFAULT_ACCENT = {"news": GREEN, "tip": GOLD, "quiz": VIOLET, "alert": RED, "hello": BLUE, "gift": BLUE}
+DEFAULT_ACCENT = {"news": GREEN, "tip": GOLD, "quiz": VIOLET, "alert": RED, "hello": BLUE, "gift": BLUE, "case": ORANGE, "solve": TEAL}
 
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}

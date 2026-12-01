@@ -38,9 +38,15 @@ def call(method, files=None, **data):
     return body["result"]
 
 
+REPLY_TO = {}
+
+
 def send_photo(path, caption=None):
     with open(path, "rb") as f:
         data = {"chat_id": CHAT}
+        if REPLY_TO.get("id"):
+            data["reply_to_message_id"] = REPLY_TO["id"]
+            data["allow_sending_without_reply"] = "true"
         if caption:
             data.update(caption=caption, parse_mode="HTML")
         return call("sendPhoto", files={"photo": f}, **data)
@@ -87,6 +93,7 @@ def main():
         if p["id"] in sent or p["time"] > hhmm or p.get("status") == "pending":
             continue
         try:
+            REPLY_TO["id"] = ids.get(p["reply_to"]) if p.get("reply_to") else None
             mid = send_post(p)
             sent.add(p["id"])
             ids[p["id"]] = mid
